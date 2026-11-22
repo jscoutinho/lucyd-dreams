@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://cfsljcr42fl8g" path="res://assets/entidades/lucy/baixo/lucy-die.png" id="4_lsnp5"]
 [ext_resource type="Texture2D" uid="uid://rw5i5e2g101u" path="res://assets/entidades/lucy/baixo/lucy_correndo.png" id="4_r6flr"]
 [ext_resource type="Script" uid="uid://yx4ywk8qt5ov" path="res://scripts/UI/health_component.gd" id="5_k4dj6"]
+[ext_resource type="AudioStream" uid="uid://mim66jxs5obb" path="res://assets/msc/sfx/passos-correndo.mp3" id="11_btdoq"]
+[ext_resource type="AudioStream" uid="uid://ch46ch6i7or3w" path="res://assets/msc/sfx/pulo.mp3" id="12_rina5"]
+[ext_resource type="AudioStream" uid="uid://cxb5e5fob52h4" path="res://assets/msc/sfx/caindo_chao.mp3" id="13_8xjmf"]
+[ext_resource type="AudioStream" uid="uid://bpua56vtrhkvt" path="res://assets/msc/sfx/dano_lucy.mp3" id="14_atuiu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wws87"]
 atlas = ExtResource("2_jcf1b")
@@ -502,6 +506,26 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=839594350]
 shape = SubResource("RectangleShape2D_8wwuq")
+
+[node name="passos" type="AudioStreamPlayer2D" parent="." unique_id=1710087619]
+stream = ExtResource("11_btdoq")
+volume_db = -3.0
+parameters/looping = true
+
+[node name="pulo" type="AudioStreamPlayer2D" parent="." unique_id=1412169647]
+stream = ExtResource("12_rina5")
+volume_db = -10.0
+
+[node name="caindo" type="AudioStreamPlayer2D" parent="." unique_id=1960691188]
+stream = ExtResource("13_8xjmf")
+volume_db = -15.0
+
+[node name="ataque" type="AudioStreamPlayer2D" parent="." unique_id=12660546]
+stream = ExtResource("12_rina5")
+volume_db = -5.0
+
+[node name="dano" type="AudioStreamPlayer2D" parent="." unique_id=1850002217]
+stream = ExtResource("14_atuiu")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

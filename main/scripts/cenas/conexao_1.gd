@@ -6,6 +6,7 @@ extends Control
 @onready var spawn_be: Marker2D = $Spawns/SpawnBE
 @onready var health_component: Control = $Parallaxes/Lucy_fora/HealthComponent
 @onready var spawn_esquerda: Marker2D = $Spawns/SpawnEsquerda
+@onready var agua: AudioStreamPlayer = $agua
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,6 +31,7 @@ func ir_direita():
 
 
 func _on_agua_body_entered(body: Node2D) -> void:
+	agua.play()
 	anim.play("fade_in_agua")
 
 func esq_ou_dir():

@@ -13,7 +13,7 @@ var invulneravel: bool = false
 
 
 func _ready() -> void:
-	vida_atual = vida_maxima
+	vida_atual = GameManager.vida_lucy
 	vida_alterada.emit(vida_atual, vida_maxima)
 
 signal dano_recebido(direcao_impacto: float)
@@ -27,8 +27,8 @@ func receber_dano(
 
 	invulneravel = true
 	vida_atual = max(vida_atual - quantidade, 0)
-
-	print("Vida atual: ", vida_atual)
+	GameManager.vida_lucy = vida_atual
+	
 	vida_alterada.emit(vida_atual, vida_maxima)
 	dano_recebido.emit(direcao_impacto)
 
@@ -46,10 +46,12 @@ func curar(quantidade: int = 1) -> void:
 		return
 
 	vida_atual = min(vida_atual + quantidade, vida_maxima)
+	GameManager.vida_lucy = vida_atual
 	vida_alterada.emit(vida_atual, vida_maxima)
 
 
 func restaurar_vida() -> void:
 	vida_atual = vida_maxima
+	GameManager.vida_lucy = vida_atual
 	invulneravel = false
 	vida_alterada.emit(vida_atual, vida_maxima)

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bbmi6wsqk71mj" path="res://assets/entidades/inimigos/vespa/vespa-dano.png" id="3_ilrhx"]
 [ext_resource type="Texture2D" uid="uid://bl3r780up1r22" path="res://assets/entidades/inimigos/vespa/vespa-morte.png" id="4_fxouw"]
 [ext_resource type="Texture2D" uid="uid://43o30usotv4t" path="res://assets/entidades/inimigos/vespa/vespa-voando.png" id="5_3357d"]
+[ext_resource type="AudioStream" uid="uid://cga58amuaocd5" path="res://assets/msc/sfx/dano-inimigos.mp3" id="6_ilrhx"]
+[ext_resource type="AudioStream" uid="uid://8wd6csuari5l" path="res://assets/msc/sfx/vespa_movendo.mp3" id="7_fxouw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ugcto"]
 atlas = ExtResource("3_ilrhx")
@@ -168,7 +170,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_n3v7u")
 }],
 "loop": 0,
-"name": &"morte",
+"name": &"morrendo",
 "speed": 15.0
 }, {
 "frames": [{
@@ -223,7 +225,7 @@ radius = 41.0
 height = 116.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7elpr"]
-radius = 430.19647
+radius = 548.13135
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hrd8q"]
 radius = 48.0
@@ -233,11 +235,14 @@ height = 96.0
 size = Vector2(33, 20)
 
 [node name="Vespa" type="CharacterBody2D" unique_id=792253550]
+collision_layer = 2
 script = ExtResource("1_7elpr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=676046913]
+position = Vector2(3, -11)
+scale = Vector2(1.1138211, 1.1981982)
 sprite_frames = SubResource("SpriteFrames_sa2ql")
-animation = &"voando_atacando"
+animation = &"morrendo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=579121299]
 position = Vector2(-11, 3)
@@ -260,3 +265,20 @@ shape = SubResource("CapsuleShape2D_hrd8q")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaFerrao" unique_id=1437178564]
 position = Vector2(0, 50)
 shape = SubResource("RectangleShape2D_ilrhx")
+
+[node name="dano" type="AudioStreamPlayer2D" parent="." unique_id=1763543063]
+stream = ExtResource("6_ilrhx")
+volume_db = -10.5
+
+[node name="movendo" type="AudioStreamPlayer2D" parent="." unique_id=83921100]
+stream = ExtResource("7_fxouw")
+volume_db = -12.0
+pitch_scale = 1.02
+autoplay = true
+parameters/looping = false
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="AreaCorpo" to="." method="_on_area_corpo_body_entered"]
+[connection signal="body_exited" from="AreaCorpo" to="." method="_on_area_corpo_body_exited"]
+[connection signal="body_entered" from="AreaFerrao" to="." method="_on_area_ferrao_body_entered"]
+[connection signal="body_exited" from="AreaFerrao" to="." method="_on_area_ferrao_body_exited"]

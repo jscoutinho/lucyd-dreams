@@ -40,3 +40,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "fade_in_agua":
 		anim.play("fade_out")
+
+
+func _on_area_2d_2_body_entered(body: Node2D) -> void:
+	anim.play("fade_in")
+	if body.is_in_group("Player"):
+		
+		GameManager.came_from = "conexao2"
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/UI/agradecimento.tscn")

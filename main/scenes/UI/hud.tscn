@@ -125,10 +125,8 @@ script = ExtResource("2_y5tme")
 [node name="Vida1" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=1751153460]
 position = Vector2(31, 31)
 sprite_frames = SubResource("SpriteFrames_sa2ql")
-animation = &"surgindo"
+animation = &"saindo"
 autoplay = "surgindo"
-frame = 5
-frame_progress = 1.0
 
 [node name="Vida2" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=939847341]
 position = Vector2(97, 43)

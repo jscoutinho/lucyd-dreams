@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var aranha: CharacterBody2D = $Aranha
 @onready var teia: Line2D = $Teia
+@onready var movendo: AudioStreamPlayer2D = $movendo
 
 @export var distancia_cabeca: float = -12.0
 

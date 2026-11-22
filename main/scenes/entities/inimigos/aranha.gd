@@ -1,5 +1,7 @@
 
 extends CharacterBody2D
+@onready var dano: AudioStreamPlayer2D = $"../dano"
+@onready var movendo: AudioStreamPlayer2D = $"../movendo"
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_contato: Area2D = $Area2D
@@ -75,6 +77,7 @@ func _physics_process(delta: float) -> void:
 # =====================================
 
 func receber_dano(quantidade: int = 1) -> void:
+	dano.play()
 	if vida_atual <= 0 or recebendo_dano or morrendo:
 		return
 
@@ -164,3 +167,9 @@ func _on_timer_dano_timeout() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("testar_dano"):
 		receber_dano()
+
+
+
+func _on_animated_sprite_2d_animation_changed() -> void:
+	if anim.animation == "descer" or anim.animation == "subir":
+		movendo.play()

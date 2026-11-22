@@ -5,6 +5,9 @@ var came_from: String = ""
 var spawn_marker = ""
 var tutorial1: bool = false
 
+var vida_lucy: int = 4
+var vida_maxima_lucy: int = 4
+
 var medoaltura = 0
 var poderes = 0
 

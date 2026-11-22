@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://brycmgfcit1pv"]
 
 [ext_resource type="Script" uid="uid://bft4ijaw3cpjq" path="res://scripts/cenas/conexao_2.gd" id="1_onapn"]
+[ext_resource type="Texture2D" uid="uid://cjmf3ef00pic6" path="res://assets/jogo/caverna/conexao2/conexao2_bg.png" id="2_2c111"]
 [ext_resource type="Texture2D" uid="uid://cb8ewpd33n04x" path="res://assets/jogo/caverna/conexao2/conexao2_caverna.png" id="2_i0to2"]
+[ext_resource type="Texture2D" uid="uid://6gbvpsv6kjui" path="res://assets/jogo/caverna/conexao2/conexao2_p3.png" id="3_4w1jd"]
 [ext_resource type="PackedScene" uid="uid://bvde1sjkrlqmi" path="res://scenes/entities/camera.tscn" id="3_78am2"]
 [ext_resource type="Script" uid="uid://davybokyhxrpt" path="res://scripts/lucy_baixo.gd" id="4_dytwu"]
+[ext_resource type="Texture2D" uid="uid://lfbyl2v5ys3r" path="res://assets/jogo/caverna/conexao2/conexao2_p2.png" id="4_eiryp"]
+[ext_resource type="Texture2D" uid="uid://dht4gpup5v4ia" path="res://assets/jogo/caverna/conexao2/conexao2_p1.png" id="5_21mug"]
 [ext_resource type="PackedScene" uid="uid://cfnqub7mfff3o" path="res://scenes/UI/hud.tscn" id="5_78am2"]
 [ext_resource type="Texture2D" uid="uid://diarse4ygqkpj" path="res://assets/entidades/lucy/baixo/anim-ataque.png" id="5_t80mg"]
+[ext_resource type="Texture2D" uid="uid://dia4i7fhnjeoo" path="res://assets/jogo/caverna/conexao2/conexao2_plataformas.png" id="6_87qwo"]
 [ext_resource type="Texture2D" uid="uid://c16isfgy1fney" path="res://assets/entidades/lucy/baixo/lucy-ataque-correndo.png" id="6_lqido"]
 [ext_resource type="PackedScene" uid="uid://fiun316knl7d" path="res://scenes/UI/menu_pause.tscn" id="6_qu5ii"]
 [ext_resource type="FontFile" uid="uid://b0tdwhxunbw3o" path="res://font/Silver.ttf" id="7_qu5ii"]
@@ -17,6 +22,12 @@
 [ext_resource type="Texture2D" uid="uid://rw5i5e2g101u" path="res://assets/entidades/lucy/baixo/lucy_correndo.png" id="12_2c111"]
 [ext_resource type="Script" uid="uid://yx4ywk8qt5ov" path="res://scripts/UI/health_component.gd" id="13_4w1jd"]
 [ext_resource type="PackedScene" uid="uid://3r3df8hurugu" path="res://scenes/entities/inimigos/vespa.tscn" id="16_t80mg"]
+[ext_resource type="PackedScene" uid="uid://dfv4mrclyv3gn" path="res://scenes/entities/inimigos/lagarta.tscn" id="17_xxvsp"]
+[ext_resource type="PackedScene" uid="uid://bicgrp64ab1io" path="res://scenes/entities/inimigos/aranha_teia.tscn" id="18_03nhi"]
+[ext_resource type="AudioStream" uid="uid://mim66jxs5obb" path="res://assets/msc/sfx/passos-correndo.mp3" id="19_4w1jd"]
+[ext_resource type="AudioStream" uid="uid://ch46ch6i7or3w" path="res://assets/msc/sfx/pulo.mp3" id="20_87qwo"]
+[ext_resource type="AudioStream" uid="uid://cxb5e5fob52h4" path="res://assets/msc/sfx/caindo_chao.mp3" id="21_wj07d"]
+[ext_resource type="AudioStream" uid="uid://bpua56vtrhkvt" path="res://assets/msc/sfx/dano_lucy.mp3" id="22_v5sc8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sa2ql"]
 size = Vector2(1039, 48)
@@ -115,7 +126,7 @@ size = Vector2(360, 57)
 size = Vector2(514, 43)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m5oqq"]
-size = Vector2(1377.875, 197.75)
+size = Vector2(1377.875, 179.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wceju"]
 size = Vector2(119, 27)
@@ -751,19 +762,56 @@ size = Vector2(38, 353)
 
 [node name="Conexao2" type="Node2D" unique_id=1125688040]
 script = ExtResource("1_onapn")
-metadata/_edit_horizontal_guides_ = [2046.0]
-metadata/_edit_vertical_guides_ = [1485.0]
+metadata/_edit_horizontal_guides_ = [2024.0, -2068.0]
+metadata/_edit_vertical_guides_ = [-1506.0]
+
+[node name="Parallaxes" type="Node2D" parent="." unique_id=575809905]
+
+[node name="Parallax2D" type="Parallax2D" parent="Parallaxes" unique_id=1145066266]
+
+[node name="Conexao2Bg" type="Sprite2D" parent="Parallaxes/Parallax2D" unique_id=746241851]
+position = Vector2(-21, -22)
+texture = ExtResource("2_2c111")
+
+[node name="Parallax2D2" type="Parallax2D" parent="Parallaxes" unique_id=1086491037]
+
+[node name="Conexao2P3" type="Sprite2D" parent="Parallaxes/Parallax2D2" unique_id=971172828]
+position = Vector2(-21, -22)
+texture = ExtResource("3_4w1jd")
+
+[node name="Parallax2D3" type="Parallax2D" parent="Parallaxes" unique_id=1793933417]
+
+[node name="Conexao2P2" type="Sprite2D" parent="Parallaxes/Parallax2D3" unique_id=981393960]
+position = Vector2(-21, -22)
+texture = ExtResource("4_eiryp")
+
+[node name="Parallax2D4" type="Parallax2D" parent="Parallaxes" unique_id=1610340118]
+
+[node name="Conexao2P1" type="Sprite2D" parent="Parallaxes/Parallax2D4" unique_id=1729713976]
+position = Vector2(-21, -22)
+texture = ExtResource("5_21mug")
+
+[node name="Parallax2D5" type="Parallax2D" parent="Parallaxes" unique_id=2001525521]
+
+[node name="Conexao2Plataformas" type="Sprite2D" parent="Parallaxes/Parallax2D5" unique_id=1568368919]
+position = Vector2(-21, -22)
+texture = ExtResource("6_87qwo")
 
 [node name="Conexao2Caverna" type="Sprite2D" parent="." unique_id=1610678010]
+visible = false
+position = Vector2(-21, -22)
 texture = ExtResource("2_i0to2")
 
 [node name="Camera" parent="." unique_id=872375583 instance=ExtResource("3_78am2")]
-limit_left = -1485
-limit_top = -2046
-limit_right = 1485
-limit_bottom = 2046
+limit_left = -1506
+limit_top = -2068
+limit_right = 1464
+limit_bottom = 2024
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=622393298]
+position = Vector2(-20, -20)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1201342535]
 position = Vector2(1054.5, -1435)
@@ -899,7 +947,7 @@ shape = SubResource("RectangleShape2D_wa5y5")
 one_way_collision = true
 
 [node name="CollisionShape2D34" type="CollisionShape2D" parent="StaticBody2D" unique_id=1112837029]
-position = Vector2(792.9375, 1945.875)
+position = Vector2(792.9375, 1954.875)
 shape = SubResource("RectangleShape2D_m5oqq")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1596888641]
@@ -936,7 +984,7 @@ shape = SubResource("RectangleShape2D_eyq0i")
 [node name="Agua" type="Area2D" parent="." unique_id=1910467881]
 
 [node name="ColisaoAgua" type="CollisionShape2D" parent="Agua" unique_id=1962280843]
-position = Vector2(-237, 1945)
+position = Vector2(-255, 1946)
 shape = SubResource("RectangleShape2D_78am2")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1378164909]
@@ -976,6 +1024,26 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Lucy_fora/AttackArea" unique_id=839594350]
 shape = SubResource("RectangleShape2D_eiryp")
 
+[node name="passos" type="AudioStreamPlayer2D" parent="Lucy_fora" unique_id=364878064]
+stream = ExtResource("19_4w1jd")
+volume_db = -3.0
+parameters/looping = true
+
+[node name="pulo" type="AudioStreamPlayer2D" parent="Lucy_fora" unique_id=1393197504]
+stream = ExtResource("20_87qwo")
+volume_db = -10.0
+
+[node name="caindo" type="AudioStreamPlayer2D" parent="Lucy_fora" unique_id=2004394877]
+stream = ExtResource("21_wj07d")
+volume_db = -15.0
+
+[node name="ataque" type="AudioStreamPlayer2D" parent="Lucy_fora" unique_id=75225062]
+stream = ExtResource("20_87qwo")
+volume_db = -11.0
+
+[node name="dano" type="AudioStreamPlayer2D" parent="Lucy_fora" unique_id=74791457]
+stream = ExtResource("22_v5sc8")
+
 [node name="Area2D" type="Area2D" parent="." unique_id=1388561249]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1829024128]
@@ -983,12 +1051,14 @@ position = Vector2(1587, -1673)
 shape = SubResource("RectangleShape2D_1e2rs")
 
 [node name="HUD" parent="." unique_id=701433816 instance=ExtResource("5_78am2")]
+metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=271760011]
 libraries/ = SubResource("AnimationLibrary_lkadc")
 autoplay = &"fade_out"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2036226404]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=74794371]
 anchors_preset = 15
@@ -1013,8 +1083,28 @@ theme_override_fonts/font = ExtResource("7_qu5ii")
 theme_override_font_sizes/font_size = 150
 text = "O Bosque"
 
-[node name="Vespa" parent="." unique_id=792253550 instance=ExtResource("16_t80mg")]
-position = Vector2(-287, -1688)
+[node name="Inimigos" type="Node2D" parent="." unique_id=1191559429]
+
+[node name="Vespa" parent="Inimigos" unique_id=792253550 instance=ExtResource("16_t80mg")]
+position = Vector2(-1259, -894)
+
+[node name="Vespa4" parent="Inimigos" unique_id=872861427 instance=ExtResource("16_t80mg")]
+position = Vector2(-1285, 890)
+
+[node name="Vespa3" parent="Inimigos" unique_id=1100723250 instance=ExtResource("16_t80mg")]
+position = Vector2(18, -1648)
+
+[node name="Vespa2" parent="Inimigos" unique_id=1092914491 instance=ExtResource("16_t80mg")]
+position = Vector2(-518, -226)
+
+[node name="Lagarta" parent="Inimigos" unique_id=1699131937 instance=ExtResource("17_xxvsp")]
+position = Vector2(1106, -1073)
+
+[node name="Lagarta2" parent="Inimigos" unique_id=1362523049 instance=ExtResource("17_xxvsp")]
+position = Vector2(155, 354)
+
+[node name="AranhaTeia" parent="Inimigos" unique_id=861207934 instance=ExtResource("18_03nhi")]
+position = Vector2(1052, -712)
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=1459837452]
 
@@ -1029,3 +1119,4 @@ shape = SubResource("RectangleShape2D_bwl7o")
 [connection signal="body_entered" from="Lucy_fora/AttackArea" to="Lucy_fora" method="_on_attack_area_body_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

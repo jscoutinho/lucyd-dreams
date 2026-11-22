@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://caum1w5qvbawl" path="res://scripts/entidades/npcs/ella.gd" id="1_60hgs"]
 [ext_resource type="Texture2D" uid="uid://dpytyg0j4hb5c" path="res://assets/entidades/npcs/harpa/harpa-atencao.png" id="1_unv1x"]
 [ext_resource type="Texture2D" uid="uid://dtt3juivly0ce" path="res://assets/entidades/npcs/harpa/harpa-idle.png" id="2_fpwei"]
-[ext_resource type="AudioStream" uid="uid://bturdln4qjdq2" path="res://assets/msc/sfx/Cordas/Slap.mp3" id="4_4ligq"]
+[ext_resource type="AudioStream" uid="uid://ddqxpqhkfmr77" path="res://assets/msc/sfx/harpa_sfx.mp3" id="4_60hgs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_60hgs"]
 atlas = ExtResource("1_unv1x")
@@ -100,7 +100,8 @@ position = Vector2(-116, 0)
 shape = SubResource("CircleShape2D_sa2ql")
 
 [node name="Harpa" type="AudioStreamPlayer2D" parent="." unique_id=984457221]
-stream = ExtResource("4_4ligq")
+stream = ExtResource("4_60hgs")
+volume_db = 5.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

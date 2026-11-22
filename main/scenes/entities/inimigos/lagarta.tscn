@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://tewteuy2g0fu" path="res://assets/entidades/inimigos/lagarta/largata_andando.png" id="2_snb65"]
 [ext_resource type="Texture2D" uid="uid://bgjdyowpsr3eg" path="res://assets/entidades/inimigos/lagarta/largata_morrendo.png" id="3_g1uy3"]
 [ext_resource type="Texture2D" uid="uid://cwpos67n8y3xv" path="res://assets/entidades/inimigos/lagarta/lagarta_dano.png" id="3_snb65"]
+[ext_resource type="AudioStream" uid="uid://cga58amuaocd5" path="res://assets/msc/sfx/dano-inimigos.mp3" id="5_g1uy3"]
+[ext_resource type="AudioStream" uid="uid://ckcmw20uh5s7w" path="res://assets/msc/sfx/lagarta_mexendo.mp3" id="6_w01fx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w01fx"]
 size = Vector2(281, 71)
@@ -205,5 +207,15 @@ collision_mask = 255
 position = Vector2(0, 56)
 shape = SubResource("RectangleShape2D_ov4ip")
 
+[node name="dano" type="AudioStreamPlayer2D" parent="." unique_id=1700985356]
+stream = ExtResource("5_g1uy3")
+volume_db = -10.5
+
+[node name="arrastar" type="AudioStreamPlayer2D" parent="." unique_id=1548817052]
+stream = ExtResource("6_w01fx")
+volume_db = -13.0
+pitch_scale = 0.87
+
+[connection signal="animation_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_changed"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AreaDano" to="." method="_on_area_dano_body_entered"]

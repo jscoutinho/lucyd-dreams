@@ -21,8 +21,12 @@
 [ext_resource type="Texture2D" uid="uid://ph86h4r33erb" path="res://assets/entidades/inimigos/aranha/aranha-dano.png" id="17_yimup"]
 [ext_resource type="Texture2D" uid="uid://diiy3bp52iqmc" path="res://assets/entidades/inimigos/aranha/aranha-descendo.png" id="18_80qo6"]
 [ext_resource type="Texture2D" uid="uid://c1vh3yx4naql6" path="res://assets/entidades/inimigos/aranha/aranha-subindo.png" id="19_tqhwp"]
+[ext_resource type="Texture2D" uid="uid://llrb7jrtswo2" path="res://assets/entidades/inimigos/aranha/aranha-morte.png" id="20_80qo6"]
 [ext_resource type="PackedScene" uid="uid://dfv4mrclyv3gn" path="res://scenes/entities/inimigos/lagarta.tscn" id="20_jqf00"]
+[ext_resource type="AudioStream" uid="uid://cga58amuaocd5" path="res://assets/msc/sfx/dano-inimigos.mp3" id="22_78ahn"]
 [ext_resource type="PackedScene" uid="uid://djhptl4tm4nw7" path="res://scenes/UI/dialogue_box.tscn" id="22_yimup"]
+[ext_resource type="AudioStream" uid="uid://bybhodj2841la" path="res://assets/msc/sfx/aranha_movendo.mp3" id="23_eelxr"]
+[ext_resource type="AudioStream" uid="uid://u4ixihttvb4w" path="res://assets/msc/sfx/caindo-agua.mp3" id="27_eelxr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sa2ql"]
 size = Vector2(734, 137)
@@ -284,6 +288,34 @@ region = Rect2(504, 0, 252, 228)
 atlas = ExtResource("18_80qo6")
 region = Rect2(0, 0, 252, 228)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3x7q"]
+atlas = ExtResource("20_80qo6")
+region = Rect2(0, 0, 252, 228)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grhug"]
+atlas = ExtResource("20_80qo6")
+region = Rect2(252, 0, 252, 228)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kgxb"]
+atlas = ExtResource("20_80qo6")
+region = Rect2(504, 0, 252, 228)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld0ie"]
+atlas = ExtResource("20_80qo6")
+region = Rect2(756, 0, 252, 228)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mk0kj"]
+atlas = ExtResource("20_80qo6")
+region = Rect2(1008, 0, 252, 228)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g18ue"]
+atlas = ExtResource("20_80qo6")
+region = Rect2(1260, 0, 252, 228)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nk3a"]
+atlas = ExtResource("20_80qo6")
+region = Rect2(1512, 0, 252, 228)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_5jbpu"]
 atlas = ExtResource("19_tqhwp")
 region = Rect2(0, 0, 252, 228)
@@ -333,6 +365,32 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3x7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grhug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kgxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ld0ie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mk0kj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g18ue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nk3a")
+}],
+"loop": 0,
+"name": &"morte",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -613,7 +671,7 @@ distancia_maxima = 300.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Monstros/AranhaTeia/Aranha" unique_id=134624741]
 position = Vector2(-1, 42)
 sprite_frames = SubResource("SpriteFrames_vsy63")
-animation = &"dano"
+animation = &"morte"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Monstros/AranhaTeia/Aranha" unique_id=435483014]
 light_mask = 3
@@ -631,6 +689,14 @@ shape = SubResource("CircleShape2D_ov4ip")
 
 [node name="Teia" type="Line2D" parent="Monstros/AranhaTeia" unique_id=1756394660]
 points = PackedVector2Array(0, 0, 0, 0)
+
+[node name="dano" type="AudioStreamPlayer2D" parent="Monstros/AranhaTeia" unique_id=937981898]
+stream = ExtResource("22_78ahn")
+volume_db = -10.5
+
+[node name="movendo" type="AudioStreamPlayer2D" parent="Monstros/AranhaTeia" unique_id=222222818]
+stream = ExtResource("23_eelxr")
+volume_db = -8.96
 
 [node name="AranhaTeia2" parent="Monstros" unique_id=1473673449 instance=ExtResource("15_vtitf")]
 position = Vector2(1100, -918)
@@ -670,6 +736,10 @@ shape = SubResource("RectangleShape2D_8wwuq")
 [node name="DialogueBox" parent="UI" unique_id=594521042 instance=ExtResource("22_yimup")]
 
 [node name="menu_pause" parent="." unique_id=204628948 instance=ExtResource("5_5e4dc")]
+
+[node name="agua" type="AudioStreamPlayer" parent="." unique_id=1987237194]
+stream = ExtResource("27_eelxr")
+volume_db = -9.455
 
 [connection signal="body_entered" from="Agua" to="." method="_on_agua_body_entered"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

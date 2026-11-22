@@ -1,11 +1,13 @@
 
 extends CharacterBody2D
+@onready var arrastar: AudioStreamPlayer2D = $arrastar
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var sensor_chao: RayCast2D = $SensorChao
 @export var dano_contato: int = 1
 @export var intervalo_dano: float = 1.0
 @export var vida_maxima: int = 3
+@onready var dano: AudioStreamPlayer2D = $dano
 
 @export var forca_knockback_x: float = 250.0
 @export var forca_knockback_y: float = -80.0
@@ -51,6 +53,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if recebendo_dano:
+
 		if not is_on_floor():
 			velocity.y += gravidade * delta
 		else:
@@ -139,6 +142,8 @@ func iniciar_contracao() -> void:
 
 
 func iniciar_avanco() -> void:
+	
+	arrastar.play()
 	estado = Estado.AVANCANDO
 
 	tempo_estado = tempo_avanco
@@ -196,9 +201,10 @@ func _on_area_dano_body_entered(corpo: Node2D) -> void:
 
 
 func receber_dano(quantidade: int = 1) -> void:
+
 	if vida_atual <= 0 or recebendo_dano or morrendo:
 		return
-
+	dano.play()
 	vida_atual = max(vida_atual - quantidade, 0)
 	print("Vida da lagarta: ", vida_atual)
 

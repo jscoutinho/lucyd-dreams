@@ -1,5 +1,10 @@
 extends CharacterBody2D
 signal animation_finished_custom(animation_name: String)
+@onready var passos: AudioStreamPlayer2D = $passos
+@onready var pulo: AudioStreamPlayer2D = $pulo
+@onready var caindo: AudioStreamPlayer2D = $caindo
+@onready var ataque: AudioStreamPlayer2D = $ataque
+@onready var dano: AudioStreamPlayer2D = $dano
 
 @export var gravidade_pulo: float = 0.8
 @export var multiplicador_pulo: float = 2.0
@@ -52,6 +57,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if status == PlayerState.DEAD:
+		estado_morte(delta)
+		move_and_slide()
 		return
 
 	if status == PlayerState.DAMAGE:
@@ -77,14 +84,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		coyote_timer = maxf(coyote_timer - delta, 0.0)
 
-		if status != PlayerState.WAKE_UP \
+	if status != PlayerState.WAKE_UP:
+		var multiplicador_gravidade = multiplicador_pulo
+
+		if Input.is_action_pressed("ui_accept") and velocity.y < 0 \
 		and status != PlayerState.DIALOGUE:
-			var multiplicador_gravidade = multiplicador_pulo
+			multiplicador_gravidade = gravidade_pulo
 
-			if Input.is_action_pressed("ui_accept") and velocity.y < 0:
-				multiplicador_gravidade = gravidade_pulo
-
-			velocity += get_gravity() * GRAVITY_MULTIPLIER * multiplicador_gravidade * delta
+		velocity += get_gravity() * GRAVITY_MULTIPLIER * multiplicador_gravidade * delta
 
 	if Input.is_action_just_pressed("atacar") \
 	and status in [
@@ -126,6 +133,10 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("curar"):
+		var health_component = $HealthComponent
+		health_component.curar(1)
 
 # ==========================================
 # ESTADOS
@@ -136,6 +147,7 @@ func go_to_idle_state():
 	status = PlayerState.IDLE
 	velocity.x = 0
 	anim.play("idle")
+	passos.stop()
 
 
 func go_to_transition_state():
@@ -146,30 +158,33 @@ func go_to_transition_state():
 func go_to_walk_state():
 	status = PlayerState.WALK
 	anim.play("walking")
+	passos.play()
 
 
 func go_to_stop_state():
 	status = PlayerState.STOP
 	anim.play("stop")
-
+	passos.stop()
 
 func go_to_jump_state():
 	status = PlayerState.JUMP
 	coyote_timer = 0.0
 	anim.play("jump")
 	velocity.y = JUMP_VELOCITY
-
+	pulo.play()
+	passos.stop()
 
 func go_to_wake_up_state():
 	status = PlayerState.WAKE_UP
 	velocity = Vector2.ZERO
 	anim.play("wake_up")
+	passos.stop()
 
 
 func go_to_dialogue_state():
 	status = PlayerState.DIALOGUE
-	velocity = Vector2.ZERO
 	anim.play("idle")
+	passos.stop()
 	
 func go_to_attack_state():
 	estado_anterior_ataque = status
@@ -178,6 +193,7 @@ func go_to_attack_state():
 	alvos_atingidos.clear()
 	atualizar_direcao_ataque()
 	attack_area.monitoring = true
+	passos.stop()
 
 	if estado_anterior_ataque == PlayerState.JUMP:
 		if proximo_ataque == 1:
@@ -200,6 +216,7 @@ func go_to_attack_state():
 	proximo_ataque = 2 if proximo_ataque == 1 else 1
 
 func go_to_damage_state() -> void:
+	dano.play()
 	if status == PlayerState.DEAD:
 		return
 
@@ -212,7 +229,6 @@ func go_to_dead_state() -> void:
 	status = PlayerState.DEAD
 	velocity = Vector2.ZERO
 	attack_area.monitoring = false
-	$CollisionShape2D.set_deferred("disabled", true)
 	anim.play("die")
 
 # ==========================================
@@ -236,8 +252,9 @@ func idle_state():
 # ATTACK
 # ==========================================
 func attack_state():
-
+	ataque.play()
 	if estado_anterior_ataque == PlayerState.JUMP:
+
 		# Mantém o controle horizontal no ar
 		var direction := Input.get_axis("ui_left", "ui_right")
 
@@ -331,7 +348,7 @@ func jump_state():
 	move()
 
 	if is_on_floor():
-
+		caindo.play()
 		if velocity.x == 0:
 			go_to_idle_state()
 		else:
@@ -353,8 +370,7 @@ func wake_up_state():
 # ==========================================
 
 func dialogue_state():
-	velocity = Vector2.ZERO
-
+	velocity.x = 0
 
 func exit_dialogue():
 
@@ -446,6 +462,10 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 				get_tree().call_deferred("change_scene_to_file", "res://scenes/UI/morte.tscn")
 
 	animation_finished_custom.emit(anim.animation)
+
+func estado_morte(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * GRAVITY_MULTIPLIER * delta
 
 func _on_dano_recebido(direcao_impacto: float = 0.0) -> void:
 	go_to_damage_state()
