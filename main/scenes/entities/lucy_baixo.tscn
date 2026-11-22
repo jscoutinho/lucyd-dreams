@@ -509,7 +509,7 @@ shape = SubResource("RectangleShape2D_8wwuq")
 
 [node name="passos" type="AudioStreamPlayer2D" parent="." unique_id=1710087619]
 stream = ExtResource("11_btdoq")
-volume_db = -3.0
+volume_db = 2.0
 parameters/looping = true
 
 [node name="pulo" type="AudioStreamPlayer2D" parent="." unique_id=1412169647]

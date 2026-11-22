@@ -156,7 +156,7 @@ func iniciar_dialogos():
 		},
 		{
 			"sujeito": "Lucy",
-			"texto": "Se eu não conseguir tocar talvez consiga improvisar algo com ele.",
+			"texto": "Se eu não conseguir tocar talvez consiga improvisar algo com ele. (X para atacar)",
 		},
 		{
 			"sujeito": "...",

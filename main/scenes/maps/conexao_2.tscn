@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://ch46ch6i7or3w" path="res://assets/msc/sfx/pulo.mp3" id="20_87qwo"]
 [ext_resource type="AudioStream" uid="uid://cxb5e5fob52h4" path="res://assets/msc/sfx/caindo_chao.mp3" id="21_wj07d"]
 [ext_resource type="AudioStream" uid="uid://bpua56vtrhkvt" path="res://assets/msc/sfx/dano_lucy.mp3" id="22_v5sc8"]
+[ext_resource type="AudioStream" uid="uid://u4ixihttvb4w" path="res://assets/msc/sfx/caindo-agua.mp3" id="28_wj07d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sa2ql"]
 size = Vector2(1039, 48)
@@ -758,7 +759,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bwl7o"]
-size = Vector2(38, 353)
+size = Vector2(41, 329.5)
 
 [node name="Conexao2" type="Node2D" unique_id=1125688040]
 script = ExtResource("1_onapn")
@@ -774,18 +775,21 @@ position = Vector2(-21, -22)
 texture = ExtResource("2_2c111")
 
 [node name="Parallax2D2" type="Parallax2D" parent="Parallaxes" unique_id=1086491037]
+scroll_scale = Vector2(0.85, 0.85)
 
 [node name="Conexao2P3" type="Sprite2D" parent="Parallaxes/Parallax2D2" unique_id=971172828]
 position = Vector2(-21, -22)
 texture = ExtResource("3_4w1jd")
 
 [node name="Parallax2D3" type="Parallax2D" parent="Parallaxes" unique_id=1793933417]
+scroll_scale = Vector2(0.9, 0.9)
 
 [node name="Conexao2P2" type="Sprite2D" parent="Parallaxes/Parallax2D3" unique_id=981393960]
 position = Vector2(-21, -22)
 texture = ExtResource("4_eiryp")
 
 [node name="Parallax2D4" type="Parallax2D" parent="Parallaxes" unique_id=1610340118]
+scroll_scale = Vector2(0.98, 0.98)
 
 [node name="Conexao2P1" type="Sprite2D" parent="Parallaxes/Parallax2D4" unique_id=1729713976]
 position = Vector2(-21, -22)
@@ -997,7 +1001,7 @@ position = Vector2(223, 1805)
 
 [node name="Lucy_fora" type="CharacterBody2D" parent="." unique_id=1039624184 groups=["Player"]]
 z_index = 1
-position = Vector2(1419, -1548)
+position = Vector2(1355, -1568)
 script = ExtResource("4_dytwu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Lucy_fora" unique_id=804095773]
@@ -1026,7 +1030,7 @@ shape = SubResource("RectangleShape2D_eiryp")
 
 [node name="passos" type="AudioStreamPlayer2D" parent="Lucy_fora" unique_id=364878064]
 stream = ExtResource("19_4w1jd")
-volume_db = -3.0
+volume_db = 8.0
 parameters/looping = true
 
 [node name="pulo" type="AudioStreamPlayer2D" parent="Lucy_fora" unique_id=1393197504]
@@ -1058,7 +1062,6 @@ libraries/ = SubResource("AnimationLibrary_lkadc")
 autoplay = &"fade_out"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2036226404]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=74794371]
 anchors_preset = 15
@@ -1106,10 +1109,14 @@ position = Vector2(155, 354)
 [node name="AranhaTeia" parent="Inimigos" unique_id=861207934 instance=ExtResource("18_03nhi")]
 position = Vector2(1052, -712)
 
+[node name="agua" type="AudioStreamPlayer" parent="." unique_id=127286818]
+stream = ExtResource("28_wj07d")
+volume_db = -12.0
+
 [node name="Area2D2" type="Area2D" parent="." unique_id=1459837452]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1797117007]
-position = Vector2(-1527, 1723)
+position = Vector2(-1525.5, 1711.25)
 shape = SubResource("RectangleShape2D_bwl7o")
 
 [node name="menu_pause" parent="." unique_id=204628948 instance=ExtResource("6_qu5ii")]

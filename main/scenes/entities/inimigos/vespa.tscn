@@ -263,7 +263,7 @@ shape = SubResource("CapsuleShape2D_hrd8q")
 [node name="AreaFerrao" type="Area2D" parent="." unique_id=678087794]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaFerrao" unique_id=1437178564]
-position = Vector2(0, 50)
+position = Vector2(2, 48)
 shape = SubResource("RectangleShape2D_ilrhx")
 
 [node name="dano" type="AudioStreamPlayer2D" parent="." unique_id=1763543063]

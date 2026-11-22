@@ -5,6 +5,7 @@ extends Node2D
 @onready var spawn_bd: Marker2D = $Spawns/SpawnBD
 @onready var lucy: CharacterBody2D = $Lucy_fora
 @onready var health_component: Control = $Lucy_fora/HealthComponent
+@onready var agua: AudioStreamPlayer = $agua
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +17,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_agua_body_entered(body: Node2D) -> void:
+	agua.play()
 	anim.play("fade_in_agua")
 
 func esq_ou_dir():
