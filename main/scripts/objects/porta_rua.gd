@@ -9,6 +9,10 @@ var interacting = false
 var waiting_tutorial = false
 
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		rua.text = "Rua"
+	elif GameManager.linguagem == 1:
+		rua.text = "Street"
 	interact.hide()
 	rua.hide()
 
@@ -51,10 +55,18 @@ func _on_interact_animation_finished() -> void:
 
 				waiting_tutorial = true
 
-				dialogue.show_dialogue(
+				if GameManager.linguagem == 0:
+					dialogue.show_dialogue(
 					[
 						"A porta está trancada.",
 						"Acho que deixei uma cópia da chave na caixa em cima do guarda-roupas."
+					],
+					"Lucy"
+				)
+				elif GameManager.linguagem == 1:
+					dialogue.show_dialogue(
+					[
+						"The door is locked.", "I think I left a spare key in the box on top of the wardrobe."
 					],
 					"Lucy"
 				)
@@ -77,10 +89,18 @@ func _on_dialogue_finished():
 
 	if dialogue.finished.is_connected(_on_dialogue_finished):
 		dialogue.finished.disconnect(_on_dialogue_finished)
-
-	dialogue.show_dialogue(
-		[
-			"Pressione Z para saltar sobre objetos."
-		],
-		"Tutorial"
-	)
+	
+	if GameManager.linguagem == 0:
+		dialogue.show_dialogue(
+			[
+				"Pressione Z para saltar sobre objetos."
+			],
+			"Tutorial"
+		)
+	elif GameManager.linguagem == 1:
+				dialogue.show_dialogue(
+			[
+				"Press Z to jump over objects."
+			],
+			"Tutorial"
+		)

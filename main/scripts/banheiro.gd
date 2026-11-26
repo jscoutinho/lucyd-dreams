@@ -9,7 +9,10 @@ var interacting = false
 
 
 func _ready() -> void:
-	
+	if GameManager.linguagem == 0:
+		banheiro.text = "Cozinha"
+	elif GameManager.linguagem == 1:
+		banheiro.text = "Kitchen"
 	interact.hide()
 	banheiro.hide()
 

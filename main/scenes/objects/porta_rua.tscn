@@ -89,12 +89,13 @@ position = Vector2(-11, 319)
 shape = SubResource("RectangleShape2D_epepp")
 
 [node name="Rua" type="Label" parent="." unique_id=1185314694]
-offset_left = -32.0
+offset_left = -62.0
 offset_top = 71.0
-offset_right = 65.0
+offset_right = 35.0
 offset_bottom = 116.0
 text = "Rua"
 label_settings = SubResource("LabelSettings_2oyoc")
+horizontal_alignment = 1
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=261272783]
 position = Vector2(-14, 54)

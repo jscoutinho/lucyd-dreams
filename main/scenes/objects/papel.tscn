@@ -89,12 +89,13 @@ position = Vector2(-12, 266)
 shape = SubResource("RectangleShape2D_y2rrc")
 
 [node name="PapelN" type="Label" parent="." unique_id=1588660137]
-offset_left = -41.0
-offset_top = 43.0
-offset_right = 56.0
-offset_bottom = 88.0
+offset_left = -59.0
+offset_top = 42.0
+offset_right = 38.0
+offset_bottom = 87.0
 text = "Papel"
 label_settings = SubResource("LabelSettings_ow6wt")
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=342485355]

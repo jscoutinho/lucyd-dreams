@@ -85,7 +85,7 @@ tracks/5/keys = {
 tracks/6/type = "method"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Label")
+tracks/6/path = NodePath("Responda")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -275,7 +275,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_m71ay")
 
-[node name="Label" type="Label" parent="." unique_id=1397364572]
+[node name="Responda" type="Label" parent="." unique_id=1397364572]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

@@ -3,11 +3,16 @@ extends Node2D
 @onready var interact: AnimatedSprite2D = $interact
 @onready var guitarra: Label = $Guitarra
 @onready var baixo: AudioStreamPlayer2D = $Baixo
+@onready var nome: Label = $Guitarra
 
 var player_near = false
 var interacting = false
 
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		nome.text = "Contrabaixo";
+	elif GameManager.linguagem == 1:
+		nome.text = "Bass"
 	interact.hide()
 	guitarra.hide()
 
@@ -37,8 +42,12 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 func _on_interact_animation_finished() -> void:
 	match interact.animation:
 		"press":
-			var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
-			dialogue.show_dialogue(["Eu não deveria ter tocado nele hoje.", "Fazia tanto tempo que ele estava guardado...", "Desde que..."], "Lucy")
+			if GameManager.linguagem == 0:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["Eu não deveria ter tocado nele hoje.", "Fazia tanto tempo que ele estava guardado...", "Desde que..."], "Lucy")
+			elif GameManager.linguagem == 1:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["I shouldn't have played it today.", "It had been put away for so long...", "Ever since..."], "Lucy")
 			interact.play("release")
 
 		"release":

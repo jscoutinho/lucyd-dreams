@@ -95,6 +95,7 @@ offset_right = 46.0
 offset_bottom = 38.0
 text = "Geladeira"
 label_settings = SubResource("LabelSettings_ujy4s")
+horizontal_alignment = 1
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=1861264458]
 position = Vector2(-7, -21)

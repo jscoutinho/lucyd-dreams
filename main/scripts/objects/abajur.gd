@@ -4,11 +4,16 @@ extends Node2D
 @onready var label: Label = $"Abajur nome"
 @onready var luz = $"Luz Abajur"
 @onready var click: AudioStreamPlayer2D = $click
+@onready var abajur: Label = $"Abajur nome"
 
 var player_near = false
 var interacting = false
 
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		abajur.text = "Abajur"
+	elif GameManager.linguagem ==1:
+		abajur.text = "Lamp"
 	interact.hide()
 	label.hide()
 	luz.hide()
@@ -37,8 +42,12 @@ func _on_interact_animation_finished() -> void:
 		"press":
 
 			luz.visible = !luz.visible
-			var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
-			dialogue.show_dialogue(["Bem melhor assim."], "Lucy")
+			if GameManager.linguagem == 0:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["Bem melhor assim!"], "Lucy")
+			elif GameManager.linguagem == 1:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["Much better this way!"], "Lucy")
 			click.play()
 			interact.play("release")
 

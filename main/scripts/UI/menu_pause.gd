@@ -10,6 +10,14 @@ extends CanvasLayer
 @onready var d: AudioStreamPlayer = $D
 @onready var g: AudioStreamPlayer = $G
 
+@onready var continuee: Button = $Control/Continuee
+@onready var config: Button = $Control/Config
+@onready var esc_to_menu: Button = $Control/Esc_to_Menu
+@onready var exit: Button = $Control/Exit
+@onready var jogo_pausado: Label = $"Control/Jogo Pausado"
+
+
+
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -18,6 +26,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().paused = true
 		
 func _ready():
+	if GameManager.linguagem == 0:
+		jogo_pausado.text = "Jogo Pausado"
+		continuee.text = "Voltar para o Jogo"
+		config.text = "Configurações"
+		esc_to_menu.text = "Sair para o menu"
+		exit.text = " Sair do jogo"
+	elif GameManager.linguagem == 1:
+		jogo_pausado.text = "Game Paused"
+		continuee.text = "Return to Game"
+		config.text = "Settings"
+		esc_to_menu.text = "Return to Main Menu"
+		exit.text = "Quit Game"
+		
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
 

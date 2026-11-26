@@ -89,12 +89,13 @@ position = Vector2(-12, 266)
 shape = SubResource("RectangleShape2D_1g1ej")
 
 [node name="Placa" type="Label" parent="." unique_id=449300055]
-offset_left = -42.0
-offset_top = 66.0
-offset_right = 93.0
-offset_bottom = 111.0
+offset_left = -82.0
+offset_top = 72.0
+offset_right = 53.0
+offset_bottom = 117.0
 text = "Placa"
 label_settings = SubResource("LabelSettings_sa2ql")
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=467609995]

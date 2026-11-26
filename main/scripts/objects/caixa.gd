@@ -9,10 +9,14 @@ var interacting = false
 var waiting_for_taking = false
 
 
+
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		caixa.text = "Caixa"
+	elif GameManager.linguagem == 1:
+		caixa.text = "Box"
 	interact.hide()
 	caixa.hide()
-
 	var lucy = get_tree().get_first_node_in_group("Player")
 
 	if lucy:
@@ -35,6 +39,17 @@ func _process(_delta: float) -> void:
 			waiting_for_taking = true
 
 			var lucy_anim: AnimatedSprite2D = lucy.get_node("./AnimatedSprite2D")
+			var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+			if GameManager.linguagem == 0:
+				dialogue.show_dialogue(
+			["Achei! Sabia que estava aqui."],
+			"Lucy"
+		)
+			elif GameManager.linguagem == 1:
+				dialogue.show_dialogue(
+			["Found it! I knew it was here."],
+			"Lucy"
+		)
 
 			lucy_anim.stop()
 			lucy_anim.play("taking")
@@ -97,16 +112,20 @@ func _on_lucy_animation_finished(animation_name: String) -> void:
 
 		GameManager.has_key = true
 
-		show_dialogue()
-
 
 func show_dialogue() -> void:
 
-	var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
 
-	dialogue.show_dialogue(
-		["Isso, sabia que você estava por aqui."],
-		"Lucy"
-	)
+	var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+	if GameManager.linguagem == 0:
+		dialogue.show_dialogue(
+			["Agora é só abrir a porta!"],
+			"Lucy"
+		)
+	elif GameManager.linguagem == 1:
+		dialogue.show_dialogue(
+			["Now it's just open the door!"],
+			"Lucy"
+		)
 
 	interact.play("release")

@@ -3,12 +3,26 @@ extends Node2D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var select: AudioStreamPlayer = $AudioStreamPlayer
 
+
+@onready var titulo: Label = $CanvasLayer/Título
+@onready var voltar_btn: Button = $CanvasLayer/Voltar
+@onready var sair_para_o_menu: Button = $"CanvasLayer/Sair para o Menu"
+
+
 func play_desp():
 	anim_player.play("fade_out_desp")
 
 var voltar = -1
 
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		titulo.text = "Parece que você teve outro pesadelo..."
+		voltar_btn.text = "Mais 5 minutos"
+		sair_para_o_menu.text = "Levantar"
+	elif GameManager.linguagem == 1:
+		titulo.text = "Looks like you had another nightmare..."
+		voltar_btn.text = "5 More Minutes"
+		sair_para_o_menu.text = "Get Up"
 	GameManager.vida_lucy = 4
 
 

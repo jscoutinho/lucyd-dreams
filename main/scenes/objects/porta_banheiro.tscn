@@ -95,6 +95,7 @@ offset_right = 38.0
 offset_bottom = 112.0
 text = "Banheiro"
 label_settings = SubResource("LabelSettings_0soqq")
+horizontal_alignment = 1
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=1926262904]
 position = Vector2(-14, 54)

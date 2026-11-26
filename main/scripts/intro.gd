@@ -1,5 +1,19 @@
 extends Control
-var slides = [
+
+var slides = []
+
+var slide_atual = 0
+
+func mostrar_slide():
+	$img.texture = slides[slide_atual]["imagem"]
+
+	$Label.text = slides[slide_atual]["texto"]
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	
+	if GameManager.linguagem == 0:
+		slides = [
 	{
 		"imagem": preload("res://assets/intro/img-1.png"),
 		"texto": "Eu não deveria ter feito uma coisa tão estúpida assim. Eu sei do que eu sou capaz, e isso estava além da minha capacidade"
@@ -17,17 +31,27 @@ var slides = [
 		"texto": "Eu nunca vou ser tão talentosa, alegre, especial e incrível como você foi. Me desculpe, eu falhei"
 	}
 ]
+	elif GameManager.linguagem == 1:
+		slides = [
+			{
+			"imagem": preload("res://assets/intro/img-1.png"),
+			"texto": "I shouldn't have done something so stupid. I know what I'm capable of, and this was beyond my ability."
+		},
+		{
+			"imagem": preload("res://assets/intro/img-2.png"),
+			"texto": "I just wanted to feel again what I felt that day. But there's no way to bring that moment back."
+		},
+		{
+			"imagem": preload("res://assets/intro/img-3.png"),
+			"texto": "She gave me so much, I should have thanked her more, done more. Or at least hit her favorite part."
+		},
+		{
+			"imagem": preload("res://assets/intro/img-4.png"),
+			"texto": "I will never be as talented, joyful, special, and amazing as you were. I'm sorry, I failed."
+		}
 
-var slide_atual = 0
-
-func mostrar_slide():
-
-	$img.texture = slides[slide_atual]["imagem"]
-
-	$Label.text = slides[slide_atual]["texto"]
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+		]
+	
 	mostrar_slide()
 	MusicManager.tocar_musica(load("res://assets/msc/Morte.mp3"), -15)
 	$AnimationPlayer.play("fade_in")

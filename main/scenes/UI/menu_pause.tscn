@@ -15,7 +15,6 @@
 
 [node name="menu_pause" type="CanvasLayer" unique_id=204628948]
 process_mode = 3
-visible = false
 script = ExtResource("1_fciye")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=635014659]
@@ -73,7 +72,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.26666668)
 
-[node name="Continue" type="Button" parent="Control" unique_id=1816781169]
+[node name="Continuee" type="Button" parent="Control" unique_id=1816781169]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -102,7 +101,7 @@ grow_horizontal = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_gvdim")
 theme_override_font_sizes/font_size = 46
-text = "Configuraões"
+text = "Configurações"
 
 [node name="Esc_to_Menu" type="Button" parent="Control" unique_id=1002356856]
 layout_mode = 1
@@ -160,8 +159,8 @@ stream = ExtResource("11_qqbi8")
 [node name="G" type="AudioStreamPlayer" parent="." unique_id=1643358997]
 stream = ExtResource("12_ru466")
 
-[connection signal="mouse_entered" from="Control/Continue" to="." method="_on_continue_mouse_entered"]
-[connection signal="pressed" from="Control/Continue" to="." method="_on_continue_pressed"]
+[connection signal="mouse_entered" from="Control/Continuee" to="." method="_on_continue_mouse_entered"]
+[connection signal="pressed" from="Control/Continuee" to="." method="_on_continue_pressed"]
 [connection signal="mouse_entered" from="Control/Config" to="." method="_on_config_mouse_entered"]
 [connection signal="mouse_entered" from="Control/Esc_to_Menu" to="." method="_on_esc_to_menu_mouse_entered"]
 [connection signal="pressed" from="Control/Esc_to_Menu" to="." method="_on_esc_to_menu_pressed"]

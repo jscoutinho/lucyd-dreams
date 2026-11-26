@@ -20,11 +20,20 @@ func _ready():
 		intro.play("intro")
 
 func dialogo():
-	var dialogo0: Array[String] = [
-	"...",
-	"Que barulho foi esse lá fora?",
-	"Se eu não conferir, não vou conseguir pregar os olhos"]
-	DialogueBox.show_dialogue(dialogo0, "Lucy")
+	
+	if GameManager.linguagem == 0:
+		var dialogo0: Array[String] = [
+		"...",
+		"Que barulho foi esse lá fora?",
+		"Se eu não conferir, não vou conseguir pregar os olhos"]
+		DialogueBox.show_dialogue(dialogo0, "Lucy")		
+	elif GameManager.linguagem == 1:
+		var dialogo0: Array[String] = [
+		"...",
+		" What was that noise outside?",
+		"If I don't check, I won't be able to sleep a wink."]
+		DialogueBox.show_dialogue(dialogo0, "Lucy")
+		
 	player.go_to_dialogue_state()
 	var lucy = get_tree().get_first_node_in_group("Player")
 	lucy.get_node("./AnimatedSprite2D").stop()
@@ -40,12 +49,18 @@ func _on_dialogue_box_finished() -> void:
 
 	if GameManager.tutorial1 == false:
 			GameManager.tutorial1 = true
-
-			var dialogo3: Array[String] = [
+			if GameManager.linguagem == 0: 
+				var dialogo3: Array[String] = [
 				"Use as setas do teclado para se mover para a (<--) esquerda e para a (-->) direita!"
 			]
 
-			DialogueBox.show_dialogue(dialogo3, "Tutorial")
+				DialogueBox.show_dialogue(dialogo3, "Tutorial")
+			elif GameManager.linguagem == 1 :
+				var dialogo3: Array[String] = [
+				"Use the arrow keys to move (<--) left and (-->) right!"
+			]
+
+				DialogueBox.show_dialogue(dialogo3, "Tutorial")
 
 	else:
 			$Lucy.exit_dialogue()

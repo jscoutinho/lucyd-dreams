@@ -95,6 +95,7 @@ _data = {
 
 [node name="Rua" type="Node2D" unique_id=707169956]
 script = ExtResource("1_v2kuc")
+metadata/_edit_vertical_guides_ = [-9.0]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=855990337]
 position = Vector2(3, -19)
@@ -231,6 +232,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="menu_pause" parent="." unique_id=204628948 instance=ExtResource("15_t2ukf")]
 

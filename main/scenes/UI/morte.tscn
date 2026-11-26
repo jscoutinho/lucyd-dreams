@@ -122,7 +122,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Label:modulate")
+tracks/1/path = NodePath("CanvasLayer/Título:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -218,7 +218,7 @@ tracks/4/keys = {
 tracks/5/type = "method"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("CanvasLayer/Label")
+tracks/5/path = NodePath("CanvasLayer/Título")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -309,7 +309,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Label:modulate")
+tracks/1/path = NodePath("CanvasLayer/Título:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -343,8 +343,11 @@ grow_vertical = 2
 texture = ExtResource("2_03jbh")
 
 [node name="Fundo-Cama" type="TextureRect" parent="CanvasLayer" unique_id=1944036354]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_o8hun")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=623056952]
@@ -390,7 +393,7 @@ size_flags_horizontal = 3
 offset_transform_enabled = true
 texture = ExtResource("6_uecaf")
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1565990847]
+[node name="Título" type="Label" parent="CanvasLayer" unique_id=1565990847]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -415,19 +418,33 @@ mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
 [node name="Voltar" type="Button" parent="CanvasLayer" unique_id=2121376506]
-offset_left = 232.0
-offset_top = 610.0
-offset_right = 439.0
-offset_bottom = 703.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -502.0
+offset_top = 193.0
+offset_right = -295.0
+offset_bottom = 286.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_j0ge2")
 theme_override_font_sizes/font_size = 40
 text = "Mais 5 minutos"
 
 [node name="Sair para o Menu" type="Button" parent="CanvasLayer" unique_id=994370238]
-offset_left = 1109.0
-offset_top = 625.0
-offset_right = 1249.0
-offset_bottom = 712.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 341.0
+offset_top = 202.0
+offset_right = 481.0
+offset_bottom = 289.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_j0ge2")
 theme_override_font_sizes/font_size = 40
 text = "Levantar"

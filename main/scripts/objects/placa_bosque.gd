@@ -8,6 +8,10 @@ var player_near = false
 var interacting = false
 
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		placa.text = "Placa"
+	elif GameManager.linguagem ==1:
+		placa.text = "Board"
 	interact.hide()
 	placa.hide()
 
@@ -37,8 +41,12 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 func _on_interact_animation_finished() -> void:
 	match interact.animation:
 		"press":
-			var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
-			dialogue.show_dialogue(["O caminho a frente leva ao Bosque"], "Placa")
+			if GameManager.linguagem == 0:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["O caminho a frente leva ao Bosque"], "Placa")
+			elif GameManager.linguagem == 1:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["The path ahead leads to the Woods."], "Board")
 			interact.play("release")
 
 		"release":

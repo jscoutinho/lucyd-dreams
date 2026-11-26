@@ -1,9 +1,12 @@
 extends Node2D
 @onready var bolinhas: Node2D = $CanvasLayer/Bolinhas
-@onready var hit_position = $CanvasLayer/HitPosition
+@onready var hit_position: Marker2D = $"CanvasLayer/Layout MiniGame/HitPosition"
+@onready var anim: AnimatedSprite2D = $"CanvasLayer/Layout MiniGame/HitPosition/AnimatedSprite2D"
+
 @onready var focus_overlay = $CanvasLayer/FocusOverlay
-@onready var anim: AnimatedSprite2D = $CanvasLayer/HitPosition/AnimatedSprite2D
-@onready var guia: Sprite2D = $CanvasLayer/guia
+
+@onready var guia: Sprite2D = $"CanvasLayer/Layout MiniGame/guia"
+
 @onready var anim_lucy: AnimatedSprite2D = $CanvasLayer/Control/AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var monstro_1: AnimatedSprite2D = $CanvasLayer/Control2/Control/monstro1
@@ -13,6 +16,17 @@ extends Node2D
 @onready var acerto: AudioStreamPlayer = $acerto
 @onready var erro: AudioStreamPlayer = $erro
 @onready var efeito_bolado: AudioStreamPlayer = $Efeito_Bolado
+
+
+@onready var controle: Label = $"CanvasLayer/Controle sua Respiracao"
+@onready var um: Label = $"CanvasLayer/Falas/1"
+@onready var dois: Label = $"CanvasLayer/Falas/2"
+@onready var tres: Label = $"CanvasLayer/Falas/3"
+@onready var quatro: Label = $"CanvasLayer/Falas/4"
+@onready var espaco: Label = $CanvasLayer/Espaco
+
+
+
 
 #Variáveis do FOCO
 var foco_atual := 0.18
@@ -41,133 +55,277 @@ func trocar_cena():
 	
 func iniciar_dialogos():
 	animation_player.pause()
-	var conversa = [
-		{
-			"sujeito": "???",
-			"texto": "Não vi você aí. Está tudo bem?"
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Acho que sim... Isso tudo parece tão real, mas ao mesmo tempo..."
-		},
-		{
-			"sujeito": "???",
-			"texto": "Vamos começar aos poucos, como você se chama?"
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Eu me chamo Lucy..."
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Qual é o seu nome?... e por que carrega tanta coisa nas costas?"
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Eu sou Luthier, cuido dos instrumentos so subsolo."
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Consegue se levantar, Lucy?"
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Sim, parece que a queda que eu tive não me machucou.",
-			"animacao": "lucy_levanta"
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Ótimo! E o que você está fazendo sozinha por aqui?.",
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "É... Eu ouvi um barulho enquanto eu dormia...",
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Eu sai de casa para ver o que era e então caí nesse buraco.",
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Por que quer saber?",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Você não é daqui mesmo não é?",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "O subsolo foi interditado pelas criaturas que existem aqui...",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Por isso serve bem como esconderijo.",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Mas para andar por aqui você vai precisar de uma arma.",
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Tipo aquelas espadas gigantes ou pistolas?",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Não, nada disso tem efeito nas criaturas que ficam aqui.",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Para lutar você vai precisar de um instrumento. Elas são bem sensíveis a certas frequências.",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "O que você toca? Temos teclados, guitarras, violinos, gaitas...",
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Eu tenho um baixo em casa.",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Baixo? Ótimo! Me lembro de ter um aqui comigo.",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Você é a segunda baixista que eu vejo por aqui.",
-			"animacao": "luthier_procurando"
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "E quem foi a primeira...?",
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Aqui, achei!",
-			"animacao": "luthier_mao_cima"
-		},
-		{
-			"sujeito": "Luthier",
-			"texto": "Não sei muito bem o que aconteceu com a primeira, mas a moça no caminho atrás de você sabe mais do que eu.",
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Tudo bem, e obrigado pelo baixo.",
-			"animacao": "obteve_baixo"
-		},
-		{
-			"sujeito": "Lucy",
-			"texto": "Se eu não conseguir tocar talvez consiga improvisar algo com ele. (X para atacar)",
-		},
-		{
-			"sujeito": "...",
-			"texto": "",
-			"animacao": "fade_out"			
-		}
-	]
+	if GameManager.linguagem == 0:
+		var conversa = [
+			{
+				"sujeito": "???",
+				"texto": "Não vi você aí. Está tudo bem?"
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Acho que sim... Isso tudo parece tão real, mas ao mesmo tempo..."
+			},
+			{
+				"sujeito": "???",
+				"texto": "Vamos começar aos poucos, como você se chama?"
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Eu me chamo Lucy..."
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Qual é o seu nome?... e por que carrega tanta coisa nas costas?"
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Eu sou Luthier, cuido dos instrumentos do subsolo."
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Consegue se levantar, Lucy?"
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Sim, parece que a queda que eu tive não me machucou.",
+				"animacao": "lucy_levanta"
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Ótimo! E o que você está fazendo sozinha por aqui?.",
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "É... Eu ouvi um barulho enquanto eu dormia...",
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Eu saí de casa para ver o que era e então caí nesse buraco.",
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Por que quer saber?",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Você não é daqui mesmo não é?",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "O subsolo foi interditado pelas criaturas que existem aqui...",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Por isso serve bem como esconderijo.",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Mas para andar por aqui você vai precisar de uma arma.",
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Tipo aquelas espadas gigantes ou pistolas?",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Não, nada disso tem efeito nas criaturas que ficam aqui.",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Para lutar você vai precisar de um instrumento. Elas são bem sensíveis a certas frequências.",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "O que você toca? Temos teclados, guitarras, violinos, gaitas...",
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Eu tenho um baixo em casa.",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Baixo? Ótimo! Me lembro de ter um aqui comigo.",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Você é a segunda baixista que eu vejo por aqui.",
+				"animacao": "luthier_procurando"
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "E quem foi a primeira...?",
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Aqui, achei!",
+				"animacao": "luthier_mao_cima"
+			},
+			{
+				"sujeito": "Luthier",
+				"texto": "Não sei muito bem o que aconteceu com a primeira, mas a moça no caminho atrás de você sabe mais do que eu.",
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Tudo bem, e obrigado pelo baixo.",
+				"animacao": "obteve_baixo"
+			},
+			{
+				"sujeito": "Lucy",
+				"texto": "Se eu não conseguir tocar talvez consiga improvisar algo com ele. (X para atacar)",
+			},
+			{
+				"sujeito": "...",
+				"texto": "",
+				"animacao": "fade_out"			
+			}
+		]
 
-	DialogueBox.show_conversation(conversa)
+		DialogueBox.show_conversation(conversa)
+	else:
+		var conversa = [
+			{
+	"sujeito": "???",
+	"texto": "I didn't see you there. Are you okay?"
+},
+{
+	"sujeito": "Lucy",
+	"texto": "I think so... All this feels so real, but at the same time..."
+},
+{
+	"sujeito": "???",
+	"texto": "Let's start slowly, what's your name?"
+},
+{
+	"sujeito": "Lucy",
+	"texto": "My name is Lucy..."
+},
+{
+	"sujeito": "Lucy",
+	"texto": "What's your name?... and why do you carry so much on your back?"
+},
+{
+	"sujeito": "Luthier",
+	"texto": "I'm Luthier, I take care of the underground instruments."
+},
+{
+	"sujeito": "Luthier",
+	"texto": "Can you get up, Lucy?"
+},
+{
+	"sujeito": "Lucy",
+	"texto": "Yes, it seems the fall I had didn't hurt me.",
+	"animacao": "lucy_levanta"
+},
+{
+	"sujeito": "Luthier",
+	"texto": "Great! So what are you doing here all alone?"
+},
+{
+	"sujeito": "Lucy",
+	"texto": "Well... I heard a noise while I was sleeping..."
+},
+{
+	"sujeito": "Lucy",
+	"texto": "I left the house to see what it was and then I fell into this hole."
+},
+{
+	"sujeito": "Lucy",
+	"texto": "Why do you want to know?"
+},
+{
+	"sujeito": "Luthier",
+	"texto": "You're not really from around here, are you?"
+},
+{
+	"sujeito": "Luthier",
+	"texto": "The underground was closed off by the creatures that live here..."
+},
+{
+	"sujeito": "Luthier",
+	"texto": "So it works well as a hideout."
+},
+{
+	"sujeito": "Luthier",
+	"texto": "But to move around here, you'll need a weapon."
+},
+{
+	"sujeito": "Lucy",
+	"texto": "Like those giant swords or pistols?"
+},
+{
+	"sujeito": "Luthier",
+	"texto": "No, none of that affects the creatures that stay here."
+},
+{
+	"sujeito": "Luthier",
+	"texto": "To fight you will need an instrument. They are very sensitive to certain frequencies."
+},
+{
+	"sujeito": "Luthier",
+	"texto": "What do you play? We have keyboards, guitars, violins, harmonicas..."
+},
+{
+	"sujeito": "Lucy",
+	"texto": "I have a bass at home."
+},
+{
+	"sujeito": "Luthier",
+	"texto": "Bass? Great! I remember having one here with me."
+},
+{
+	"sujeito": "Luthier",
+	"texto": "You're the second bassist I've seen around here.",
+	"animacao": "luthier_procurando"
+},
+{
+	"sujeito": "Lucy",
+	"texto": "And who was the first...?"
+},
+{
+	"sujeito": "Luthier",
+	"texto": "Here, found it!",
+	"animacao": "luthier_mao_cima"
+},
+{
+	"sujeito": "Luthier",
+	"texto": "I’m not quite sure what happened to the first one, but the lady on the path behind you knows more than I do."
+},
+{
+	"sujeito": "Lucy",
+	"texto": "Alright, and thanks for the bass.",
+	"animacao": "obteve_baixo"
+},
+{
+	"sujeito": "Lucy",
+	"texto": "If I can’t play it, maybe I can improvise something with it. (X to attack)"
+},
+{
+	"sujeito": "...",
+	"texto": "",
+	"animacao": "fade_out"
+}
+
+		]
+
+		DialogueBox.show_conversation(conversa)
 
 func _ready():
+	if GameManager.linguagem == 0:
+		espaco.text = "[Espaço]"
+		controle.text = "Controle sua respiração!"
+		um.text = "Eu morri..?"
+		dois.text = "Onde eu estou?"
+		tres.text = "Esse lugar é real?"
+		quatro.text = "Se fosse eu não deveria estar 
+respirando"
+	elif GameManager.linguagem == 1:
+		espaco.text = "[Space]"
+		controle.text = "Control your breathing!"
+		um.text = "Am I dead..?"
+		dois.text = "Where am I?"
+		tres.text = "Is this place real?"
+		quatro.text = "If it were, I shouldn't be breathing."
+
 	DialogueBox.line_started.connect(_on_line_started)
 	MusicManager.tocar_musica(load("res://assets/msc/queda.mp3"), -10)
 

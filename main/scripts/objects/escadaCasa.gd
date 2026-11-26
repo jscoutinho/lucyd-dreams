@@ -7,6 +7,10 @@ var player_near = false
 var interacting = false
 
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		escadan.text = "Esacada"
+	elif GameManager.linguagem == 1:
+		escadan.text = "Stairs"
 	interact.hide()
 	escadan.hide()
 
@@ -35,8 +39,12 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 func _on_interact_animation_finished() -> void:
 	match interact.animation:
 		"press":
-			var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
-			dialogue.show_dialogue(["Não deveria incomodar ele a essa hora."], "Lucy")
+			if GameManager.linguagem == 0:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["Não deveria incomodar ele a essa hora."], "Lucy")
+			elif GameManager.linguagem == 1:
+				var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
+				dialogue.show_dialogue(["I shouldn't bother him at this hour."], "Lucy")
 			interact.play("release")
 
 		"release":

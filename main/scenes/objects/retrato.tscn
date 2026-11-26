@@ -95,6 +95,7 @@ offset_right = 40.0
 offset_bottom = 87.0
 text = "Retrato"
 label_settings = SubResource("LabelSettings_sa2ql")
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=574152762]

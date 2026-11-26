@@ -7,9 +7,14 @@ extends Control
 @onready var health_component: Control = $Parallaxes/Lucy_fora/HealthComponent
 @onready var spawn_esquerda: Marker2D = $Spawns/SpawnEsquerda
 @onready var agua: AudioStreamPlayer = $agua
+@onready var bosque: Label = $"CanvasLayer/o bosque"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		bosque.text = "O Bosque"
+	elif GameManager.linguagem == 1:
+		bosque.text = "The Woods"
 	MusicManager.tocar_musica(load("res://assets/msc/sfx/adventure_dreams.mp3"))
 	if GameManager.came_from == "conexao2":
 		lucy.global_position = spawn_esquerda.global_position

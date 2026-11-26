@@ -88,12 +88,13 @@ position = Vector2(-12, 266)
 shape = SubResource("RectangleShape2D_udr0o")
 
 [node name="CaixaN" type="Label" parent="." unique_id=374860666]
-offset_left = -226.0
+offset_left = -242.0
 offset_top = 119.0
-offset_right = -129.0
+offset_right = -145.0
 offset_bottom = 164.0
 text = "Caixa"
 label_settings = SubResource("LabelSettings_k4ahd")
+horizontal_alignment = 1
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=1588167338]
 position = Vector2(-195, 107)

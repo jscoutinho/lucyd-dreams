@@ -1223,7 +1223,7 @@ tracks/1/keys = {
 tracks/2/type = "method"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("CanvasLayer/HitPosition")
+tracks/2/path = NodePath("CanvasLayer/Layout MiniGame/HitPosition")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1240,7 +1240,7 @@ tracks/2/keys = {
 tracks/3/type = "method"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("CanvasLayer/guia")
+tracks/3/path = NodePath("CanvasLayer/Layout MiniGame/guia")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1586,7 +1586,7 @@ tracks/1/keys = {
 tracks/2/type = "method"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("CanvasLayer/HitPosition")
+tracks/2/path = NodePath("CanvasLayer/Layout MiniGame/HitPosition")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1600,7 +1600,7 @@ tracks/2/keys = {
 tracks/3/type = "method"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("CanvasLayer/guia")
+tracks/3/path = NodePath("CanvasLayer/Layout MiniGame/guia")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1874,6 +1874,7 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Cachoeira" type="AnimatedSprite2D" parent="CanvasLayer/CachoeiraBox" unique_id=604181362]
 position = Vector2(21, 255)
@@ -1916,15 +1917,22 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="guia" type="Sprite2D" parent="CanvasLayer" unique_id=1246892005]
+[node name="Layout MiniGame" type="Control" parent="CanvasLayer" unique_id=2138171062]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="guia" type="Sprite2D" parent="CanvasLayer/Layout MiniGame" unique_id=1246892005]
 position = Vector2(869.5, 319)
 scale = Vector2(1.3447713, 1)
 texture = ExtResource("4_k5hso")
 
-[node name="HitPosition" type="Marker2D" parent="CanvasLayer" unique_id=1463503106]
+[node name="HitPosition" type="Marker2D" parent="CanvasLayer/Layout MiniGame" unique_id=1463503106]
 position = Vector2(383, 319)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/HitPosition" unique_id=190442656]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Layout MiniGame/HitPosition" unique_id=190442656]
 sprite_frames = SubResource("SpriteFrames_sa2ql")
 animation = &"idle"
 autoplay = "idle"
@@ -1943,6 +1951,7 @@ grow_horizontal = 2
 theme_override_fonts/font = ExtResource("6_k5hso")
 theme_override_font_sizes/font_size = 70
 text = "Controle sua respiração!"
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Espaco" type="Label" parent="CanvasLayer" unique_id=1668874094]
@@ -1953,6 +1962,7 @@ offset_bottom = 429.0
 theme_override_fonts/font = ExtResource("6_k5hso")
 theme_override_font_sizes/font_size = 40
 text = "[Espaço]"
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Falas" type="Control" parent="CanvasLayer" unique_id=1162359833]

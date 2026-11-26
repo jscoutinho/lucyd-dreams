@@ -88,12 +88,13 @@ position = Vector2(-12, 266)
 shape = SubResource("RectangleShape2D_3hhvo")
 
 [node name="EscadaN" type="Label" parent="." unique_id=1536527735]
-offset_left = -50.0
-offset_top = 67.0
-offset_right = 47.0
-offset_bottom = 112.0
+offset_left = -62.0
+offset_top = 65.0
+offset_right = 35.0
+offset_bottom = 110.0
 text = "Escada"
 label_settings = SubResource("LabelSettings_61ofh")
+horizontal_alignment = 1
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=1787232410]
 position = Vector2(-14, 54)

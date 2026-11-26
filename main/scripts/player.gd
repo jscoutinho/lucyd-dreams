@@ -100,7 +100,7 @@ func go_to_wake_up_state():
 
 func go_to_dialogue_state():
 	status = PlayerState.DIALOGUE
-	velocity = Vector2.ZERO
+	velocity.x = 0
 	anim.play("idle")
 
 # ==========================================
@@ -208,7 +208,7 @@ func wake_up_state():
 # ==========================================
 
 func dialogue_state():
-	velocity = Vector2.ZERO
+	velocity.x = 0
 	passos.stop();
 
 

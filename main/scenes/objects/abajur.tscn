@@ -96,6 +96,7 @@ offset_right = 326.0
 offset_bottom = 595.5
 text = "Abajur"
 label_settings = SubResource("LabelSettings_sa2ql")
+horizontal_alignment = 1
 
 [node name="Luz Abajur" type="Sprite2D" parent="." unique_id=1476331071]
 position = Vector2(289, 660)

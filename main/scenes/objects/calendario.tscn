@@ -96,6 +96,7 @@ offset_bottom = 112.0
 text = "Calendário
 "
 label_settings = SubResource("LabelSettings_58vqp")
+horizontal_alignment = 1
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=2130298281]
 position = Vector2(-1.999999, 54)

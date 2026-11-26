@@ -3,11 +3,16 @@ extends Node2D
 @onready var interact: AnimatedSprite2D = $interact
 @onready var banheiro: Label = $Banheiro
 @onready var abrindo: AudioStreamPlayer2D = $abrindo
+@onready var nome: Label = $Banheiro
 
 var player_near = false
 var interacting = false
 
 func _ready() -> void:
+	if GameManager.linguagem == 0:
+		nome.text = "Banheiro"
+	elif GameManager.linguagem ==1:
+		nome.text = "Bathroom"
 	interact.hide()
 	banheiro.hide()
 

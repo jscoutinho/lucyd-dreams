@@ -221,8 +221,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7elpr"]
-radius = 41.0
-height = 116.0
+radius = 30.0
+height = 110.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7elpr"]
 radius = 548.13135
@@ -236,6 +236,7 @@ size = Vector2(33, 20)
 
 [node name="Vespa" type="CharacterBody2D" unique_id=792253550]
 collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_7elpr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=676046913]
@@ -245,7 +246,7 @@ sprite_frames = SubResource("SpriteFrames_sa2ql")
 animation = &"morrendo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=579121299]
-position = Vector2(-11, 3)
+position = Vector2(2, -16)
 shape = SubResource("CapsuleShape2D_7elpr")
 
 [node name="AreaDeteccao" type="Area2D" parent="." unique_id=1439184563]

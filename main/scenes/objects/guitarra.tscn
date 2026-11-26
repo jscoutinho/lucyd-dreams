@@ -95,6 +95,7 @@ offset_right = 55.0
 offset_bottom = 111.0
 text = "Contrabaixo"
 label_settings = SubResource("LabelSettings_sa2ql")
+horizontal_alignment = 1
 
 [node name="interact" type="AnimatedSprite2D" parent="." unique_id=467609995]
 position = Vector2(-14, 54)
