@@ -41,7 +41,19 @@ func _on_voltar_pressed() -> void:
 	voltar = 0;
 	select.play()
 	anim_player.play("fade_out")
+	
+	GameManager.spawn_position = Vector2.ZERO;
+	GameManager.came_from = "";
+	GameManager.spawn_marker = "";
+	GameManager.tutorial1 = false;
 
+	GameManager.vida_lucy = 4;
+	GameManager.vida_maxima_lucy = 4;
+
+	GameManager.medoaltura = 0;
+	GameManager.poderes = 0;
+
+	GameManager.has_key = false;
 	
 	
 	

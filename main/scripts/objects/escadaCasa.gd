@@ -8,7 +8,7 @@ var interacting = false
 
 func _ready() -> void:
 	if GameManager.linguagem == 0:
-		escadan.text = "Esacada"
+		escadan.text = "Escada"
 	elif GameManager.linguagem == 1:
 		escadan.text = "Stairs"
 	interact.hide()

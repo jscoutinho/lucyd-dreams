@@ -37,7 +37,7 @@ var tempo_ate_dano: float = 0.0
 var player_em_contato: bool = false
 
 @export var vida_maxima: int = 3
-@export var forca_knockback_x: float = 250.0
+@export var forca_knockback_x: float = 400.0
 @export var forca_knockback_y: float = -80.0
 
 var vida_atual: int
@@ -71,7 +71,7 @@ func receber_dano(quantidade: int = 1) -> void:
 		# Interrompe a investida e a perseguição
 		atacando = false
 
-		var player = get_tree().get_first_node_in_group("player")
+		var player = get_tree().get_first_node_in_group("Player")
 
 		if player:
 			var direcao_knockback = signf(
@@ -80,6 +80,9 @@ func receber_dano(quantidade: int = 1) -> void:
 
 			if direcao_knockback == 0:
 				direcao_knockback = 1
+			
+			print(direcao_knockback)
+			print(forca_knockback_x)
 
 			velocity.x = direcao_knockback * forca_knockback_x
 
@@ -128,6 +131,8 @@ func _physics_process(delta: float) -> void:
 	
 
 func perseguir_player(delta: float) -> void:
+	if recebendo_dano:
+		return
 	if not is_instance_valid(player):
 		return
 	movendo.play()
@@ -204,14 +209,14 @@ func causar_dano() -> void:
 	if tempo_ate_dano > 0:
 		return
 
-	var players = get_tree().get_nodes_in_group("player")
+	var players = get_tree().get_nodes_in_group("Player")
 
 	for alvo in players:
 		if not alvo is CharacterBody2D:
 			continue
 
 		var encostou_corpo = $AreaCorpo.overlaps_body(alvo)
-		var encostou_ferrao = $AreaFerrão.overlaps_body(alvo)
+		var encostou_ferrao = $AreaFerrao.overlaps_body(alvo)
 
 		if encostou_corpo or encostou_ferrao:
 			var health_component = alvo.get_node_or_null("HealthComponent")

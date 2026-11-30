@@ -41,7 +41,19 @@ func _process(delta: float) -> void:
 
 func _on_button_pressed() -> void:
 	select.play()
-	GameManager.has_key = false
+	GameManager.spawn_position = Vector2.ZERO;
+	GameManager.came_from = "";
+	GameManager.spawn_marker = "";
+	GameManager.tutorial1 = false;
+
+	GameManager.vida_lucy = 4;
+	GameManager.vida_maxima_lucy = 4;
+
+	GameManager.medoaltura = 0;
+	GameManager.poderes = 0;
+
+	GameManager.has_key = false;
+	
 	get_tree().call_deferred("change_scene_to_file",("res://scenes/maps/menu.tscn"))
 
 

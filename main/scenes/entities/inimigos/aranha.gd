@@ -7,7 +7,7 @@ extends CharacterBody2D
 @onready var area_contato: Area2D = $Area2D
 @onready var timer_dano: Timer = $TimerDano
 
-@export var vida_maxima: int = 3
+@export var vida_maxima: int = 2
 @export var velocidade: float = 80.0
 
 @export var distancia_minima: float = 80.0

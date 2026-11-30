@@ -89,7 +89,7 @@ size = Vector2(112, 26)
 size = Vector2(347, 37)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4at20"]
-size = Vector2(23, 96)
+size = Vector2(22.5, 126)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvc7x"]
 size = Vector2(20, 108)
@@ -563,7 +563,7 @@ position = Vector2(-1938.25, -335.5)
 shape = SubResource("RectangleShape2D_dx840")
 
 [node name="CollisionShape2D19" type="CollisionShape2D" parent="StaticBody2D" unique_id=1526377234]
-position = Vector2(-1376.5, -178)
+position = Vector2(-1376, -178)
 shape = SubResource("RectangleShape2D_g1l0s")
 one_way_collision = true
 
@@ -573,7 +573,7 @@ shape = SubResource("RectangleShape2D_ewk0c")
 one_way_collision = true
 
 [node name="CollisionShape2D21" type="CollisionShape2D" parent="StaticBody2D" unique_id=290272362]
-position = Vector2(-1331, -118)
+position = Vector2(-1331.25, -128)
 shape = SubResource("RectangleShape2D_4at20")
 one_way_collision = true
 one_way_collision_direction = Vector2(-1, 0)

@@ -6,10 +6,10 @@ extends CharacterBody2D
 @onready var sensor_chao: RayCast2D = $SensorChao
 @export var dano_contato: int = 1
 @export var intervalo_dano: float = 1.0
-@export var vida_maxima: int = 3
+@export var vida_maxima: int = 2
 @onready var dano: AudioStreamPlayer2D = $dano
 
-@export var forca_knockback_x: float = 250.0
+@export var forca_knockback_x: float = 400.0
 @export var forca_knockback_y: float = -80.0
 
 var vida_atual: int
