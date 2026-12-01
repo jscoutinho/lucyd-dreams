@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dfaib4f11h4gi" path="res://scenes/entities/lucy_fora.tscn" id="13_ukud2"]
 [ext_resource type="PackedScene" uid="uid://m0k2o1nbfqvm" path="res://scenes/objects/level_end.tscn" id="14_kt6jj"]
 [ext_resource type="PackedScene" uid="uid://fiun316knl7d" path="res://scenes/UI/menu_pause.tscn" id="15_t2ukf"]
+[ext_resource type="Texture2D" uid="uid://hli6nonjakep" path="res://assets/jogo/Rua/plataforma_queda.png" id="16_8hq21"]
 [ext_resource type="PackedScene" uid="uid://djhptl4tm4nw7" path="res://scenes/UI/dialogue_box.tscn" id="16_onp6w"]
 [ext_resource type="AudioStream" uid="uid://b8387l7tsatml" path="res://assets/msc/sfx/Sino.mp3" id="16_srowd"]
 
@@ -31,14 +32,67 @@ size = Vector2(224, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wwuq"]
 size = Vector2(185.5, 38)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd1lp"]
-size = Vector2(35.5, 103.75)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t2ukf"]
 size = Vector2(773.5, 51)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sa2ql"]
 size = Vector2(10, 288)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ae6i"]
+atlas = ExtResource("16_8hq21")
+region = Rect2(0, 0, 312, 306)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnhxu"]
+atlas = ExtResource("16_8hq21")
+region = Rect2(0, 0, 312, 306)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khimm"]
+atlas = ExtResource("16_8hq21")
+region = Rect2(312, 0, 312, 306)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hheoh"]
+atlas = ExtResource("16_8hq21")
+region = Rect2(624, 0, 312, 306)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b6g3"]
+atlas = ExtResource("16_8hq21")
+region = Rect2(936, 0, 312, 306)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1csle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ae6i")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnhxu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khimm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hheoh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b6g3")
+}],
+"loop": 0,
+"name": &"quebrando",
+"speed": 11.0
+}]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_mg7sa"]
+a = Vector2(71, -43)
+b = Vector2(-98, -12)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8hq21"]
+a = Vector2(86, 27)
+b = Vector2(-79, 60)
 
 [sub_resource type="Animation" id="Animation_kt6jj"]
 length = 0.001
@@ -165,7 +219,7 @@ position = Vector2(4405, 414)
 texture = ExtResource("11_ukud2")
 
 [node name="Mais Plataformas" type="Sprite2D" parent="." unique_id=2031972588]
-position = Vector2(5547, 28)
+position = Vector2(5439, 287)
 texture = ExtResource("11_ukud2")
 
 [node name="Colisões" type="StaticBody2D" parent="." unique_id=2021723532]
@@ -187,10 +241,6 @@ one_way_collision = true
 [node name="P2" type="CollisionShape2D" parent="Colisões" unique_id=246920148]
 position = Vector2(4394.75, -244)
 shape = SubResource("RectangleShape2D_8wwuq")
-
-[node name="P3" type="CollisionShape2D" parent="Colisões" unique_id=834063582]
-position = Vector2(4670, -481)
-shape = SubResource("RectangleShape2D_qd1lp")
 
 [node name="Vizinhos" parent="." unique_id=1047451273 instance=ExtResource("12_eg01i")]
 position = Vector2(764, 473)
@@ -214,6 +264,26 @@ shape = SubResource("RectangleShape2D_t2ukf")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Altura" unique_id=151809327]
 position = Vector2(3802, 649)
 shape = SubResource("RectangleShape2D_sa2ql")
+
+[node name="Trap" type="Node2D" parent="." unique_id=183345748]
+
+[node name="plat" type="AnimatedSprite2D" parent="Trap" unique_id=381933600]
+position = Vector2(4763, 655)
+sprite_frames = SubResource("SpriteFrames_1csle")
+animation = &"normal"
+autoplay = "normal"
+
+[node name="ColisaoFalse" type="StaticBody2D" parent="Trap" unique_id=1595839960]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/ColisaoFalse" unique_id=1920163058]
+position = Vector2(4763, 631)
+shape = SubResource("SegmentShape2D_mg7sa")
+
+[node name="Area2D" type="Area2D" parent="Trap" unique_id=1210273917]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/Area2D" unique_id=2009866014]
+position = Vector2(4743, 553)
+shape = SubResource("SegmentShape2D_8hq21")
 
 [node name="UI" type="Node2D" parent="." unique_id=1495329967]
 
@@ -240,5 +310,6 @@ metadata/_edit_use_anchors_ = true
 stream = ExtResource("16_srowd")
 
 [connection signal="body_entered" from="Altura" to="." method="_on_altura_body_entered"]
+[connection signal="body_entered" from="Trap/Area2D" to="." method="_on_area_2d_body_entered"]
 
 [editable path="levelEnd"]

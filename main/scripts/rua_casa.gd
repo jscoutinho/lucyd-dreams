@@ -1,5 +1,7 @@
 extends Node2D
 @onready var sino: AudioStreamPlayer = $AudioStreamPlayer
+@onready var plat: AnimatedSprite2D = $Trap/plat
+@onready var colisao_false: StaticBody2D = $Trap/ColisaoFalse
 
 
 # Called when the node enters the scene tree for the first time.
@@ -22,3 +24,8 @@ func _on_altura_body_entered(body: Node2D) -> void:
 			var dialogue = get_tree().current_scene.get_node("UI/DialogueBox")
 			dialogue.show_dialogue(["Seems like the sound is coming from the other side of the abyss...", "I guess today is a good day to overcome my fear of heights."], "Lucy")	
 		GameManager.medoaltura = 1; 
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	plat.play("quebrando")
+	colisao_false.get_node("CollisionShape2D").set_deferred("disabled", true)
